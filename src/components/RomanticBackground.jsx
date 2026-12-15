@@ -104,29 +104,24 @@ export default function RoyalBackground({ interval = 9000 }) {
   useEffect(() => {
     const layers = [...root.current.querySelectorAll('[data-d]')]
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const p = { x: 0, y: 0, tx: 0, ty: 0, touched: false }
     let raf = 0
+    let pointerX = 0
+    let pointerY = 0
     const onMove = (e) => {
-      p.touched = true
-      p.tx = (e.clientX / window.innerWidth - 0.5) * 2
-      p.ty = (e.clientY / window.innerHeight - 0.5) * 2
-    }
-    const tick = (now) => {
-      if (!p.touched) {
-        p.tx = Math.sin(now / 5000) * 0.45
-        p.ty = Math.cos(now / 7000) * 0.25
-      }
-      p.x += (p.tx - p.x) * 0.05
-      p.y += (p.ty - p.y) * 0.05
-      for (const l of layers) {
-        const d = Number(l.dataset.d)
-        l.style.transform = `translate3d(${(-p.x * d * 18).toFixed(2)}px,${(-p.y * d * 8).toFixed(2)}px,0)`
-      }
-      raf = requestAnimationFrame(tick)
+      if (e.pointerType === 'touch') return
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 2
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 2
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        for (const layer of layers) {
+          const depth = Number(layer.dataset.d)
+          layer.style.transform = `translate3d(${(-pointerX * depth * 18).toFixed(2)}px,${(-pointerY * depth * 8).toFixed(2)}px,0)`
+        }
+        raf = 0
+      })
     }
     if (!reduce) {
-      window.addEventListener('pointermove', onMove)
-      raf = requestAnimationFrame(tick)
+      window.addEventListener('pointermove', onMove, { passive: true })
     }
     return () => {
       cancelAnimationFrame(raf)
@@ -135,6 +130,8 @@ export default function RoyalBackground({ interval = 9000 }) {
   }, [])
 
   const current = idx % live.length
+  const previous = current === 0 ? -1 : (current - 1 + live.length) % live.length
+  const next = (current + 1) % live.length
 
   return (
     <div
@@ -143,21 +140,25 @@ export default function RoyalBackground({ interval = 9000 }) {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#fbd9c8]"
     >
       {/* The photographs */}
-      {live.map((ph, i) => (
-        <img
-          key={ph.src}
-          src={ph.src}
-          alt=""
-          decoding="async"
-          className="rb-kb absolute inset-0 h-full w-full object-cover"
-          style={{
-            objectPosition: ph.pos,
-            opacity: i === current ? 1 : 0,
-            transition: 'opacity 2.6s ease-in-out',
-            filter: 'saturate(1.04) brightness(1.04)',
-          }}
-        />
-      ))}
+      {live.map((ph, i) => {
+        if (i !== current && i !== previous && i !== next) return null
+        return (
+          <img
+            key={ph.src}
+            src={ph.src}
+            alt=""
+            decoding="async"
+            fetchPriority={i === current ? 'high' : 'low'}
+            className={`rb-kb absolute inset-0 h-full w-full object-cover ${i === current || i === previous ? 'rb-active' : ''}`}
+            style={{
+              objectPosition: ph.pos,
+              opacity: i === current ? 1 : 0,
+              transition: 'opacity 2.6s ease-in-out',
+              filter: 'saturate(1.04) brightness(1.04)',
+            }}
+          />
+        )
+      })}
 
       {/* Warm glow at the edges so it feels like an invitation, not a stock photo */}
       <div
@@ -169,10 +170,10 @@ export default function RoyalBackground({ interval = 9000 }) {
       />
 
       {/* Bougainvillea corners */}
-      <div data-d="0.9" className="absolute -left-3 -top-3 w-[min(54vw,350px)]">
+      <div data-d="0.9" className="absolute -left-3 -top-3 w-[min(54vw,350px)] transition-transform duration-300 ease-out">
         <Sprig />
       </div>
-      <div data-d="0.9" className="absolute -bottom-3 -right-3 w-[min(46vw,310px)] rotate-180">
+      <div data-d="0.9" className="absolute -bottom-3 -right-3 w-[min(46vw,310px)] rotate-180 transition-transform duration-300 ease-out">
         <Sprig />
       </div>
 
@@ -210,7 +211,8 @@ export default function RoyalBackground({ interval = 9000 }) {
       <div className="absolute inset-0" style={{ background: 'rgba(255,248,240,0.26)' }} />
 
       <style>{`
-        .rb-kb { animation: rbKb 24s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+        .rb-kb { transform-origin: 50% 60%; }
+        .rb-kb.rb-active { animation: rbKb 24s ease-in-out infinite alternate; }
         @keyframes rbKb { from { transform: scale(1.02); } to { transform: scale(1.1); } }
         .rb-sway { transform-origin: 0 0; animation: rbSway 9s ease-in-out infinite alternate; }
         @keyframes rbSway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }

@@ -31,7 +31,7 @@ const CORNERS = [
 const TORAN_COLORS = ['#f2a33a', '#e0306e', '#e6b84a', '#0f8b8d', '#f2a33a']
 const TORAN = Array.from({ length: 17 }, (_, i) => TORAN_COLORS[i % 5])
 
-const PETALS = Array.from({ length: 16 }, (_, i) => ({
+const PETALS = Array.from({ length: 10 }, (_, i) => ({
   left: `${(i * 43 + 7) % 100}%`,
   delay: `${(i * 1.3) % 12}s`,
   duration: `${9 + (i % 7) * 2}s`,
@@ -39,15 +39,14 @@ const PETALS = Array.from({ length: 16 }, (_, i) => ({
   size: `${8 + (i % 4) * 4}px`,
 }))
 
-const SPARKS = Array.from({ length: 30 }, (_, i) => {
-  const a = (i / 30) * Math.PI * 2 + (i % 3) * 0.12
+const SPARKS = Array.from({ length: 18 }, (_, i) => {
+  const a = (i / 18) * Math.PI * 2 + (i % 3) * 0.12
   const r = 120 + (i % 5) * 55
   return { dx: Math.cos(a) * r, dy: Math.sin(a) * r, size: 3 + (i % 3) * 2 }
 })
 
 const RING_STYLE = {
-  filter:
-    'drop-shadow(0 0 10px rgba(255,214,120,.85)) drop-shadow(0 0 26px rgba(242,163,58,.55))',
+  filter: 'drop-shadow(0 0 8px rgba(255,214,120,.7))',
 }
 
 function Ring({ className, clip, z }) {
@@ -91,7 +90,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
     ctx.current = gsap.context(() => {
       // Hidden starting states for the "enter heaven" sequence
       gsap.set('.ringL, .ringR', { xPercent: -50, yPercent: -50 })
-      gsap.set('.flood', { clipPath: 'circle(0% at 50% 50%)' })
+      gsap.set('.flood', { scale: 0, transformOrigin: '50% 50%' })
       gsap.set('.spark', { opacity: 0 })
       gsap.set('.shock', { opacity: 0, scale: 0.2 })
       gsap.set('.cloud', { opacity: 0 })
@@ -105,7 +104,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       })
       gsap.to('.gold-ring', { rotation: 360, duration: 50, repeat: -1, ease: 'none' })
       gsap.to('.gold-ring-inner', { rotation: -360, duration: 65, repeat: -1, ease: 'none' })
-      gsap.to('.light-rays', { rotation: 360, duration: 90, repeat: -1, ease: 'none' })
+      // Keep the large rays still; rotating a viewport-sized gradient wastes GPU time.
       gsap.to('.floating-light', {
         y: -18, opacity: 0.75, duration: 3, repeat: -1, yoyo: true, stagger: 0.25, ease: 'sine.inOut',
       })
@@ -186,7 +185,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       tl.to('.ringL', { x: -ringW * 0.3 - 40, scale: 9, opacity: 0, duration: 1.2, ease: 'power3.in' }, 2.3)
       tl.to('.ringR', { x: ringW * 0.3 + 40, scale: 9, opacity: 0, duration: 1.2, ease: 'power3.in' }, 2.3)
       tl.to('.env', { scale: 1.9, opacity: 0, duration: 1, ease: 'power2.in' }, 2.3)
-      tl.to('.flood', { clipPath: 'circle(150% at 50% 50%)', duration: 1.1, ease: 'power2.in' }, 2.4)
+      tl.to('.flood', { scale: 1, duration: 1.1, ease: 'power2.in' }, 2.4)
       tl.fromTo('.cloud', { opacity: 0, x: 0 }, {
         opacity: 0.9,
         x: (i) => (i % 2 ? 1 : -1) * window.innerWidth * 0.55,
@@ -218,7 +217,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       />
 
       {/* Heavenly glow + rays */}
-      <div className="portal-glow absolute left-1/2 top-1/2 h-[min(90vw,750px)] w-[min(90vw,750px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,224,157,0.5)_0%,rgba(242,163,58,0.18)_30%,rgba(224,48,110,0.1)_55%,transparent_75%)] blur-2xl" />
+      <div className="portal-glow absolute left-1/2 top-1/2 h-[min(90vw,750px)] w-[min(90vw,750px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,224,157,0.5)_0%,rgba(242,163,58,0.18)_30%,rgba(224,48,110,0.1)_55%,transparent_75%)]" />
 
       <div className="light-rays pointer-events-none absolute left-1/2 top-1/2 h-[130vmax] w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30">
         <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0deg,rgba(255,225,160,0.12)_15deg,transparent_35deg,rgba(255,235,180,0.16)_60deg,transparent_90deg,rgba(255,225,160,0.09)_120deg,transparent_180deg,rgba(255,235,180,0.13)_240deg,transparent_300deg)]" />
@@ -257,10 +256,10 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
 
       {/* Gold dust */}
-      {Array.from({ length: 28 }, (_, i) => (
+      {Array.from({ length: 14 }, (_, i) => (
         <span
           key={`light-${i}`}
-          className="floating-light absolute rounded-full bg-[#ffe8a5] blur-[1px]"
+          className="floating-light absolute rounded-full bg-[#ffe8a5]"
           style={{
             left: `${(i * 37) % 100}%`,
             top: `${(i * 61) % 100}%`,
@@ -427,7 +426,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       <Ring className="ringL" z={8} clip />
 
       {/* Shockwave + sparkles at the moment the rings join */}
-      <span className="shock pointer-events-none absolute left-1/2 top-1/2 z-[8] -ml-24 -mt-24 h-48 w-48 rounded-full border-2 border-[#ffe8a5] shadow-[0_0_40px_rgba(255,224,157,0.8)]" />
+      <span className="shock pointer-events-none absolute left-1/2 top-1/2 z-[8] -ml-24 -mt-24 h-48 w-48 rounded-full border-2 border-[#ffe8a5] shadow-[0_0_16px_rgba(255,224,157,0.7)]" />
       {SPARKS.map((s, i) => (
         <span
           key={`spark-${i}`}
@@ -443,11 +442,11 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
       ))}
 
       {/* Heaven: golden-white light floods the screen, clouds part */}
-      <div className="flood pointer-events-none absolute inset-0 z-[10] bg-[radial-gradient(circle_at_center,#fffaf0_0%,#ffeeb8_30%,#f6c76a_62%,#d99432_100%)]" />
+      <div className="flood pointer-events-none absolute left-1/2 top-1/2 z-[10] aspect-square w-[120vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,#fffaf0_0%,#ffeeb8_30%,#f6c76a_62%,#d99432_100%)]" />
       {[0, 1, 2, 3].map((i) => (
         <span
           key={`cloud-${i}`}
-          className="cloud pointer-events-none absolute left-1/2 z-[11] -ml-[30vw] h-[28vh] w-[60vw] rounded-full bg-[#fffdf5] blur-3xl"
+          className="cloud pointer-events-none absolute left-1/2 z-[11] -ml-[30vw] h-[28vh] w-[60vw] rounded-full bg-[radial-gradient(ellipse,rgba(255,253,245,0.9)_0%,rgba(255,253,245,0.45)_40%,transparent_72%)]"
           style={{ top: `${18 + i * 18}%` }}
         />
       ))}

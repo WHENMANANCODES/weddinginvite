@@ -20,7 +20,9 @@ function Lantern({ d, onDone }) {
   const el = useRef(null)
   const done = useRef(onDone)
 
-  done.current = onDone
+  useEffect(() => {
+    done.current = onDone
+  }, [onDone])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -366,7 +368,6 @@ export default function WishLanterns() {
             bg-[#FFFAF1]/95
             px-5 py-2.5
             shadow-[0_8px_28px_rgba(64,45,30,0.16)]
-            backdrop-blur-md
             transition-all duration-300
             hover:border-[#A7835E]
             hover:scale-105

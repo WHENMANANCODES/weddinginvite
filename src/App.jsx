@@ -17,17 +17,29 @@ export default function App() {
   const [intro, setIntro] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [showScrollCue, setShowScrollCue] = useState(false)
 
   const lenis = useRef(null)
   const audio = useRef(null)
+  const scrollCueVisible = useRef(false)
 
   // Smooth scrolling with Lenis
   useEffect(() => {
-    const l = new Lenis()
+    const l = new Lenis({
+      lerp: 0.18,
+      wheelMultiplier: 1.15,
+      syncTouch: false,
+    })
     l.stop()
     lenis.current = l
 
-    l.on('scroll', ScrollTrigger.update)
+    l.on('scroll', ({ scroll }) => {
+      ScrollTrigger.update()
+      if (scrollCueVisible.current && scroll > 32) {
+        scrollCueVisible.current = false
+        setShowScrollCue(false)
+      }
+    })
 
     const tick = (t) => l.raf(t * 1000)
 
@@ -86,6 +98,8 @@ export default function App() {
 
   const handleDone = () => {
     setIntro(false)
+    scrollCueVisible.current = true
+    setShowScrollCue(true)
     lenis.current?.start()
   }
 
@@ -177,6 +191,7 @@ export default function App() {
             </p>
 
           </div>
+
         </section>
 
         {/* ================= COUNTDOWN ================= */}
@@ -199,7 +214,7 @@ export default function App() {
 
         <section className="px-6 py-20 text-center">
 
-          <div className="mx-auto max-w-xl rounded-3xl border border-[#762D45]/50 bg-[#FFF9EF]/90 px-6 py-12 shadow-[0_12px_40px_rgba(16,59,64,0.12)] backdrop-blur-sm">
+          <div className="mx-auto max-w-xl rounded-3xl border border-[#762D45]/50 bg-[#FFF9EF]/90 px-6 py-12 shadow-[0_12px_40px_rgba(16,59,64,0.12)]">
 
             <p className="mb-3 font-display text-3xl font-bold text-[#103B40]">
               {invite.venue.name}
@@ -235,6 +250,22 @@ export default function App() {
       {/* Shown only after the envelope intro, so it never sits on top of it */}
 
       {!intro && <WishLanterns />}
+
+      {showScrollCue && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-[65] flex items-center gap-1.5 rounded-full border border-[#762D45]/20 bg-[#FFF9EF]/90 px-2.5 py-1.5 text-xs font-medium text-[#164E52] shadow-sm"
+          style={{
+            right: 'max(0.75rem, env(safe-area-inset-right))',
+            top: 'max(1.25rem, env(safe-area-inset-top))',
+          }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none">
+            <path d="M10 3v13m0 0 5-5m-5 5-5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>नीचे स्क्रॉल करें</span>
+        </div>
+      )}
 
       {/* ================= MUSIC BUTTON ================= */}
 

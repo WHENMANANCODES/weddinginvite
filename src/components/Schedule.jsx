@@ -247,7 +247,7 @@ export default function Schedule() {
       {/* At a glance */}
       <nav
         aria-label="Schedule at a glance"
-        className="glance relative mt-10 rounded-xl border-2 border-[#E83E75]/80 bg-[#FFF8FC]/95 p-1.5 shadow-[0_12px_40px_rgba(109,23,72,0.14)] backdrop-blur-md sm:mt-12"
+        className="glance relative mt-10 rounded-xl border-2 border-[#E83E75]/80 bg-[#FFF8FC]/95 p-1.5 shadow-[0_12px_40px_rgba(109,23,72,0.14)] sm:mt-12"
       >
         <div className="rounded-lg border border-dashed border-[#A8245A]/45 px-4 py-5 sm:px-7 sm:py-6">
           <p className="mb-4 text-center font-display text-lg text-[#6D1748]">
@@ -369,7 +369,7 @@ export default function Schedule() {
                     </div>
 
                     {/* Event card */}
-                    <div className="event-card relative ml-3 rounded-lg border-2 border-[#E83E75]/75 bg-[#FFF8FC]/95 p-1 shadow-[0_8px_28px_rgba(109,23,72,0.12)] backdrop-blur-md">
+                    <div className="event-card relative ml-3 rounded-lg border-2 border-[#E83E75]/75 bg-[#FFF8FC]/95 p-1 shadow-[0_8px_28px_rgba(109,23,72,0.12)]">
                       <div className="relative rounded-md border border-dashed border-[#A8245A]/40 px-4 py-4 sm:px-6 sm:py-5">
                         {/* Corner decorations */}
                         {[

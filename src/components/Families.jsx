@@ -256,7 +256,7 @@ export default function Families() {
       </div>
 
       {/* Invitation line */}
-      <div className="fam relative mx-auto mt-14 max-w-lg rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)] backdrop-blur-sm sm:mt-16">
+      <div className="fam relative mx-auto mt-14 max-w-lg rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)] sm:mt-16">
         <div className="rounded-lg border border-dashed border-[#164E52]/35 px-6 py-7 sm:px-9">
 
           <p className="leading-loose text-[#514943]">
@@ -277,7 +277,7 @@ export default function Families() {
           <span className="h-2 w-2 rotate-45 bg-[#C77983]" />
         </Divider>
 
-        <div className="relative mx-auto mt-7 inline-block rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)] backdrop-blur-sm">
+        <div className="relative mx-auto mt-7 inline-block rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)]">
 
           <div className="rounded-lg border border-dashed border-[#164E52]/35 px-9 py-3.5">
 
