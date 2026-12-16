@@ -17,11 +17,9 @@ export default function App() {
   const [intro, setIntro] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const [paused, setPaused] = useState(false)
-  const [showScrollCue, setShowScrollCue] = useState(false)
 
   const lenis = useRef(null)
   const audio = useRef(null)
-  const scrollCueVisible = useRef(false)
 
   // Smooth scrolling with Lenis
   useEffect(() => {
@@ -33,13 +31,7 @@ export default function App() {
     l.stop()
     lenis.current = l
 
-    l.on('scroll', ({ scroll }) => {
-      ScrollTrigger.update()
-      if (scrollCueVisible.current && scroll > 32) {
-        scrollCueVisible.current = false
-        setShowScrollCue(false)
-      }
-    })
+    l.on('scroll', () => ScrollTrigger.update())
 
     const tick = (t) => l.raf(t * 1000)
 
@@ -98,8 +90,6 @@ export default function App() {
 
   const handleDone = () => {
     setIntro(false)
-    scrollCueVisible.current = true
-    setShowScrollCue(true)
     lenis.current?.start()
   }
 
@@ -182,6 +172,15 @@ export default function App() {
             {/* Burgundy Divider */}
             <div className="mx-auto my-8 h-[2px] w-28 bg-[#762D45] shadow-[0_1px_5px_rgba(255,249,239,0.8)]" />
 
+            {!intro && (
+              <div className="scroll-cue mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-bounce text-[#f6d27a]" fill="none">
+                  <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>नीचे स्क्रॉल करें</span>
+              </div>
+            )}
+
             {/* Wedding Date */}
             <p
               style={{ transitionDelay: '750ms' }}
@@ -251,22 +250,6 @@ export default function App() {
 
       {!intro && <WishLanterns />}
 
-      {!intro && (
-        <div
-          aria-hidden="true"
-          className="scroll-cue pointer-events-none fixed left-1/2 top-5 z-[65] flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-5 py-3 text-base font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_28px_rgba(246,210,122,0.45)] sm:top-7 sm:px-7 sm:py-3.5 sm:text-lg"
-          style={{
-            left: '50%',
-            top: 'max(1.25rem, env(safe-area-inset-top))',
-          }}
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 animate-bounce text-[#f6d27a] sm:h-7 sm:w-7" fill="none">
-            <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span>नीचे स्क्रॉल करें</span>
-        </div>
-      )}
-
       {/* ================= MUSIC BUTTON ================= */}
 
       {!intro && (
@@ -282,6 +265,13 @@ export default function App() {
     </>
   )
 }
+
+
+
+
+
+
+
 
 
 
