@@ -270,44 +270,6 @@ export default function Families() {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="fam mt-20 sm:mt-24">
-
-        <Divider>
-          <span className="h-2 w-2 rotate-45 bg-[#C77983]" />
-        </Divider>
-
-        <div className="relative mx-auto mt-7 inline-block rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)]">
-
-          <div className="rounded-lg border border-dashed border-[#164E52]/35 px-9 py-3.5">
-
-            <p className="font-display text-sm font-semibold italic tracking-[0.2em] text-[#762D45]">
-              Crafted with love by
-            </p>
-
-            <p className="mt-1 flex items-center justify-center gap-2 font-display text-2xl font-semibold tracking-wide text-[#164E52]">
-
-              <span
-                aria-hidden
-                className="text-lg text-[#C77983]"
-              >
-                ♥
-              </span>
-
-              Manan
-
-              <span
-                aria-hidden
-                className="text-lg text-[#C77983]"
-              >
-                ♥
-              </span>
-
-            </p>
-          </div>
-        </div>
-      </footer>
-
-    </section>
+</section>
   )
 }
