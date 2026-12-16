@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
@@ -251,17 +251,17 @@ export default function App() {
 
       {!intro && <WishLanterns />}
 
-      {showScrollCue && (
+      {!intro && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-[65] flex items-center gap-1.5 rounded-full border border-[#762D45]/20 bg-[#FFF9EF]/90 px-2.5 py-1.5 text-xs font-medium text-[#164E52] shadow-sm"
+          className="scroll-cue pointer-events-none fixed left-1/2 top-5 z-[65] flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-5 py-3 text-base font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_28px_rgba(246,210,122,0.45)] sm:top-7 sm:px-7 sm:py-3.5 sm:text-lg"
           style={{
-            right: 'max(0.75rem, env(safe-area-inset-right))',
+            left: '50%',
             top: 'max(1.25rem, env(safe-area-inset-top))',
           }}
         >
-          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none">
-            <path d="M10 3v13m0 0 5-5m-5 5-5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 animate-bounce text-[#f6d27a] sm:h-7 sm:w-7" fill="none">
+            <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span>नीचे स्क्रॉल करें</span>
         </div>
@@ -282,3 +282,7 @@ export default function App() {
     </>
   )
 }
+
+
+
+
