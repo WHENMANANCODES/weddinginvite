@@ -677,8 +677,10 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
         />
       ))}
 
-      <p className="env-hint absolute bottom-[24%] z-10 text-xs tracking-[0.4em] text-[#7a0f2c] uppercase">
-        <span className="animate-pulse">✦ Tap to open ✦</span>
+      <p className="env-hint absolute bottom-[21%] z-10">
+        <span className="tap-glow inline-block rounded-full border border-[#e6b84a] bg-[linear-gradient(180deg,#a8142a,#6a0d27)] px-5 py-2 text-xs font-semibold tracking-[0.3em] whitespace-nowrap text-[#fff3c4] uppercase [text-shadow:0_0_8px_rgba(255,224,140,0.9)]">
+          ✦ Tap to open ✦
+        </span>
       </p>
 
       <style>{`
@@ -700,8 +702,21 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
           100% { transform: translate3d(80px,110vh,0) rotate(calc(var(--petal-rotation) + 720deg)); opacity: 0; }
         }
 
+        .tap-glow { animation: tapGlow 1.8s ease-in-out infinite; }
+        @keyframes tapGlow {
+          0%, 100% {
+            box-shadow: 0 0 10px 2px rgba(255,214,120,0.55), 0 0 22px 6px rgba(230,184,74,0.3), 0 4px 12px rgba(122,15,44,0.35);
+            transform: scale(1);
+          }
+          50% {
+            box-shadow: 0 0 18px 5px rgba(255,224,150,0.95), 0 0 42px 14px rgba(255,200,90,0.55), 0 4px 12px rgba(122,15,44,0.35);
+            transform: scale(1.05);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .petal { display: none; animation: none; }
+          .tap-glow { animation: none; box-shadow: 0 0 16px 4px rgba(255,214,120,0.7); }
         }
       `}</style>
     </div>
