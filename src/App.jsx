@@ -17,15 +17,11 @@ export default function App() {
   const [revealed, setRevealed] = useState(false)
   const [paused, setPaused] = useState(false)
   const [atPageEnd, setAtPageEnd] = useState(false)
-  const [showScrollCue, setShowScrollCue] = useState(false)
 
   const lenis = useRef(null)
   const audio = useRef(null)
   const resumeAudioOnReturn = useRef(false)
   const suppressAudioStart = useRef(false)
-  const scrollCueShownAt = useRef(0)
-  const scrollCueHideTimer = useRef(null)
-  const scrollCueIsVisible = useRef(false)
 
   // Smooth scrolling with Lenis
   useEffect(() => {
@@ -39,24 +35,6 @@ export default function App() {
 
     l.on('scroll', ({ scroll }) => {
       ScrollTrigger.update()
-      if (scroll <= 24) {
-        if (scrollCueHideTimer.current) {
-          window.clearTimeout(scrollCueHideTimer.current)
-          scrollCueHideTimer.current = null
-        }
-        if (!scrollCueIsVisible.current) {
-          scrollCueShownAt.current = Date.now()
-          scrollCueIsVisible.current = true
-          setShowScrollCue(true)
-        }
-      } else if (scrollCueIsVisible.current && !scrollCueHideTimer.current) {
-        const remaining = Math.max(0, 3000 - (Date.now() - scrollCueShownAt.current))
-        scrollCueHideTimer.current = window.setTimeout(() => {
-          scrollCueIsVisible.current = false
-          setShowScrollCue(false)
-          scrollCueHideTimer.current = null
-        }, remaining)
-      }
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
       setAtPageEnd(scroll >= maxScroll - 48)
     })
@@ -68,7 +46,6 @@ export default function App() {
 
     return () => {
       gsap.ticker.remove(tick)
-      if (scrollCueHideTimer.current) window.clearTimeout(scrollCueHideTimer.current)
       l.destroy()
     }
   }, [])
@@ -154,9 +131,6 @@ export default function App() {
 
   const handleDone = () => {
     setIntro(false)
-    scrollCueShownAt.current = Date.now()
-    scrollCueIsVisible.current = true
-    setShowScrollCue(true)
     lenis.current?.start()
   }
 
@@ -276,10 +250,17 @@ export default function App() {
               </div>
             </div>
 
-            {!intro && showScrollCue && (
+            {!intro && (
               <button
                 type="button"
-                onClick={() => lenis.current?.scrollTo('#countdown', { duration: 1.2 })}
+                onClick={() => {
+                  const scrollPosition = window.scrollY
+                  const nextSection = [...document.querySelectorAll('main > section, main .chapter')]
+                    .find((section) => section.offsetTop > scrollPosition + 80)
+                  if (nextSection) {
+                    lenis.current?.scrollTo(nextSection, { duration: 1.2, lock: true, force: true })
+                  }
+                }}
                 aria-label="नीचे स्क्रोल करें"
                 className="scroll-cue pointer-events-auto cursor-pointer fixed bottom-5 left-1/2 z-[69] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base"
                 style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
