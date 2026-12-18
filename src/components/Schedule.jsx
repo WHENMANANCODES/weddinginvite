@@ -25,7 +25,7 @@ const displayDigits = (value) =>
 const dev = (n) =>
   String(n).split('').map((c) => DIGITS[+c]).join('')
 
-// Parts of the day in Hindi
+// Time of day in English
 const period = (t = '') => {
   const m = String(t).match(/(\d{1,2})(?::\d{2})?\s*([ap])\.?m/i)
   if (!m) return null
@@ -33,11 +33,11 @@ const period = (t = '') => {
   let h = Number(m[1]) % 12
   if (m[2].toLowerCase() === 'p') h += 12
 
-  if (h < 4) return 'रात्रि'
-  if (h < 11) return 'प्रातः'
-  if (h < 16) return 'मध्याह्न'
-  if (h < 19) return 'सायं'
-  return 'रात्रि'
+  if (h < 4) return 'Night'
+  if (h < 11) return 'Morning'
+  if (h < 16) return 'Afternoon'
+  if (h < 19) return 'Evening'
+  return 'Night'
 }
 
 // Decorative lotus
@@ -232,9 +232,9 @@ export default function Schedule() {
 
         <h2
           id="schedule-title"
-          className="mt-3 font-hindi text-3xl font-bold leading-tight text-[#6D1748] sm:text-5xl"
+          className="mt-3 font-display text-3xl font-bold leading-tight text-[#6D1748] sm:text-5xl"
         >
-          मांगलिक कार्यक्रम
+          Wedding Celebrations
         </h2>
 
         <p className="mt-2 font-display text-sm font-semibold italic tracking-[0.16em] text-[#A8245A] sm:text-base sm:tracking-[0.2em]">
@@ -251,10 +251,7 @@ export default function Schedule() {
       >
         <div className="rounded-[1.2rem] border border-dashed border-[#762d45]/45 px-3 py-5 sm:px-7 sm:py-6">
           <p className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-[#c9962f] bg-[#6d1748] px-4 py-2 text-center font-hindi text-base font-semibold text-[#fff9ef] shadow-[0_5px_16px_rgba(74,10,24,0.2)] sm:text-lg">
-            एक नज़र में{' '}
-            <span className="text-sm font-display italic text-[#f6d27a] sm:text-base">
-              At a glance
-            </span>
+            एक नज़र में
           </p>
 
           <ul className="space-y-3">
@@ -269,7 +266,7 @@ export default function Schedule() {
 
                   <span className="min-w-0 flex-1">
                     <span className="block font-hindi text-base font-bold leading-snug text-[#6D1748] transition-colors group-hover:text-[#A8245A] sm:text-xl">
-                      {displayDigits(d.label)}
+                      {displayDigits(d.labelHi || d.label)}
                     </span>
 
                     {d.date && (
@@ -282,9 +279,9 @@ export default function Schedule() {
                       {d.events.map((e) => (
                         <span key={e.title} className="inline-flex min-w-0 flex-wrap items-baseline gap-x-1.5 rounded-lg border border-[#164e52]/20 bg-[#164e52]/[0.06] px-2.5 py-1.5 text-sm leading-snug text-[#49303F] sm:text-[0.8rem]">
                           <b className="font-semibold text-[#164e52]">
-                            {displayDigits(e.time)}
+                            {displayDigits(e.timeHi || e.time)}
                           </b>{' '}
-                          {e.title}
+                          <span className="font-hindi">{e.titleHi || e.title}</span>
                         </span>
                       ))}
                     </span>
@@ -311,12 +308,12 @@ export default function Schedule() {
               <Medallion n={di + 1} />
 
               <p className="mt-4 rounded-full border border-[#762d45]/20 bg-[#762d45]/[0.07] px-3 py-1 text-[0.65rem] font-bold tracking-[0.25em] text-[#762D45] uppercase sm:text-xs sm:tracking-[0.35em]">
-                अध्याय {dev(di + 1)}
+                Chapter {di + 1}
               </p>
 
               <h3
                 id={`chapter-title-${di}`}
-                className="mt-2 font-hindi text-2xl font-bold leading-tight text-[#6D1748] sm:text-4xl"
+                className="mt-2 font-display text-2xl font-bold leading-tight text-[#6D1748] sm:text-4xl"
               >
                 {displayDigits(d.label)}
               </h3>
@@ -347,7 +344,7 @@ export default function Schedule() {
                   >
                     {/* Desktop time */}
                     <div className="event-time hidden pt-[1.15rem] pr-3 text-right sm:block">
-                      <p className="inline-flex rounded-full border border-[#c9962f] bg-[#fff9ef] px-2.5 py-1.5 font-display text-lg font-bold leading-none text-[#164e52] shadow-sm">
+                      <p className="inline-flex rounded-full border border-[#c9962f] bg-[#fff9ef] px-2.5 py-1.5 font-body text-lg font-bold leading-none text-[#164e52] shadow-sm">
                         {displayDigits(e.time)}
                       </p>
 
@@ -381,7 +378,7 @@ export default function Schedule() {
                         ))}
 
                         {/* Mobile time */}
-                        <p className="mb-3 flex w-full max-w-full items-start gap-2.5 rounded-xl border border-[#c9962f] bg-gradient-to-r from-[#6d1748] to-[#164e52] px-3 py-2.5 text-left font-hindi text-sm font-semibold leading-snug text-[#fff9ef] shadow-[0_5px_16px_rgba(16,59,64,0.2)] sm:hidden">
+                        <p className="mb-3 flex w-full max-w-full items-start gap-2.5 rounded-xl border border-[#c9962f] bg-gradient-to-r from-[#6d1748] to-[#164e52] px-3 py-2.5 text-left font-body text-sm font-semibold leading-snug text-[#fff9ef] shadow-[0_5px_16px_rgba(16,59,64,0.2)] sm:hidden">
                           <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-[#f6d27a]" fill="none">
                             <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
                             <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -395,7 +392,7 @@ export default function Schedule() {
                         </p>
 
                         {/* Event title */}
-                        <h4 className="font-hindi text-xl font-bold leading-snug text-[#6D1748] sm:text-3xl">
+                        <h4 className="font-display text-xl font-bold leading-snug text-[#6D1748] sm:text-3xl">
                           {e.title}
                         </h4>
 
@@ -443,8 +440,8 @@ export default function Schedule() {
         <div className="rounded-[1.4rem] border border-dashed border-[#762d45]/45 px-4 py-7 sm:px-8 sm:py-9">
           <Lotus className="mx-auto h-9 w-9 sm:h-10 sm:w-10" />
 
-          <p className="mt-4 font-hindi text-xl font-bold leading-relaxed text-[#6D1748] sm:text-3xl">
-            आपकी उपस्थिति हमारा सौभाग्य है
+          <p className="mt-4 font-display text-xl font-bold leading-relaxed text-[#6D1748] sm:text-3xl">
+            Your presence is our blessing
           </p>
 
           <div className="mx-auto my-3 h-px w-20 bg-gradient-to-r from-transparent via-[#c9962f] to-transparent sm:w-28" />

@@ -9,28 +9,30 @@ export const invite = {
   date: '2027-01-30T09:15:00+05:30', // countdown target: pehla kaarykram
 
   venue: {
-    name: 'डिवाईन हिल्स रिसोर्ट',
-    city: 'सेठ जी की कुण्डाल, झाड़ोल रोड, उदयपुर',
-    note: 'समस्त मांगलिक कार्यक्रम इसी स्थान पर सम्पन्न होंगे',
+    name: 'Divine Hills Resort',
+    city: 'Seth Ji Ki Kundal, Jhadol Road, Udaipur',
+    note: 'All wedding celebrations will take place at this venue.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Divine+Hills+Resort+Udaipur',
   },
 
   days: [
     {
-      label: 'शनिवार · 30 जनवरी 2027',
+      label: 'Saturday, 30 January 2027',
+      labelHi: 'शनिवार · 30 जनवरी 2027',
       events: [
-        { time: 'प्रातः 9:15 बजे', title: 'गणपति स्थापना / हल्दी' },
-        { time: 'दोपहर 1:30 बजे', title: 'लग्न दस्तूर' },
-        { time: 'सायं. 7:00 बजे', title: 'महिला संगीत' },
+        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Ganesh Sthapana & Haldi Ceremony', titleHi: 'गणपति स्थापना / हल्दी' },
+        { time: '1:30 PM', timeHi: 'दोपहर 1:30 बजे', title: 'Wedding Rituals (Lagna Dastur)', titleHi: 'लग्न दस्तूर' },
+        { time: '7:00 PM', timeHi: 'सायं. 7:00 बजे', title: "Ladies' Sangeet", titleHi: 'महिला संगीत' },
       ],
     },
     {
-      label: 'रविवार · 31 जनवरी 2027',
+      label: 'Sunday, 31 January 2027',
+      labelHi: 'रविवार · 31 जनवरी 2027',
       events: [
-        { time: 'प्रातः 9:15 बजे', title: 'मण्डप एवं मायरा' },
-        { time: 'दोपहर 3:00 बजे', title: 'वर निकासी', note: 'बारात सायं. 4:00 बजे तोरण पर जायेगी' },
-        { time: 'सायं. 5:00 बजे से आपके आगमन तक', title: 'आशीर्वाद समारोह एवं प्रीतिभोज' },
-        { time: 'रात्रि 11:45 बजे', title: 'शुभ लग्न' },
+        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Mandap Ceremony & Mayra', titleHi: 'मण्डप एवं मायरा' },
+        { time: '3:00 PM', timeHi: 'दोपहर 3:00 बजे', title: "Groom's Procession", titleHi: 'वर निकासी', note: 'The baraat will arrive at the toran at 4:00 PM.' },
+        { time: '5:00 PM onwards', timeHi: 'सायं. 5:00 बजे से आपके आगमन तक', title: 'Blessing Ceremony & Dinner', titleHi: 'आशीर्वाद समारोह एवं प्रीतिभोज' },
+        { time: '11:45 PM', timeHi: 'रात्रि 11:45 बजे', title: 'Wedding Ceremony', titleHi: 'शुभ लग्न' },
       ],
     },
   ],

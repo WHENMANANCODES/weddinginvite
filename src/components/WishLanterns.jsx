@@ -407,11 +407,11 @@ export default function WishLanterns({ showButton = true }) {
           </svg>
 
           <span className="text-left leading-tight">
-            <span className="block font-hindi text-base font-bold text-[#fff9ef] sm:text-lg">
-              शुभकामनाएँ दें
+            <span className="block font-display text-base font-bold text-[#fff9ef] sm:text-lg">
+              Send Your Wishes
             </span>
-            <span className="block font-hindi text-xs text-[#f6d27a] sm:text-sm">
-              दीप जलाने के लिए टैप करें
+            <span className="block font-body text-xs text-[#f6d27a] sm:text-sm">
+              Tap to light a lantern
             </span>
           </span>
         </button>

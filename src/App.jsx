@@ -304,8 +304,8 @@ export default function App() {
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#c9962f] shadow-[0_0_8px_rgba(201,150,47,0.8)]" />
                 Wedding Countdown
               </div>
-              <h2 className="mb-2 text-center font-hindi text-2xl font-bold leading-tight text-[#103b40] sm:text-4xl md:text-5xl">
-                शुभ घड़ी आने में
+              <h2 className="mb-2 text-center font-display text-2xl font-bold leading-tight text-[#103b40] sm:text-4xl md:text-5xl">
+                Until the Auspicious Moment
               </h2>
               <div className="mx-auto mb-7 h-1 w-16 rounded-full bg-gradient-to-r from-[#c9962f] via-[#e0306e] to-[#c9962f] sm:mb-9 sm:w-24" />
               <Countdown target={invite.date} />
@@ -330,15 +330,15 @@ export default function App() {
                 VENUE
               </div>
 
-              <p className="font-hindi text-3xl font-bold leading-tight text-[#103b40] sm:text-5xl">
+              <p className="font-display text-3xl font-bold leading-tight text-[#103b40] sm:text-5xl">
                 {invite.venue.name}
               </p>
 
-              <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#164e52]/20 bg-[#164e52]/[0.06] px-4 py-3 font-hindi text-base font-semibold leading-relaxed text-[#49303f] sm:text-xl">
+              <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#164e52]/20 bg-[#164e52]/[0.06] px-4 py-3 font-body text-base font-semibold leading-relaxed text-[#49303f] sm:text-xl">
                 {invite.venue.city}
               </p>
 
-              <p className="mx-auto mb-8 mt-4 max-w-lg font-hindi text-sm italic leading-relaxed text-[#786858] sm:text-lg">
+              <p className="mx-auto mb-8 mt-4 max-w-lg font-body text-sm italic leading-relaxed text-[#786858] sm:text-lg">
                 {invite.venue.note}
               </p>
 
@@ -347,9 +347,9 @@ export default function App() {
                 onClick={handleMapsClick}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-hindi text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-display text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
               >
-                रास्ता देखें
+                View Directions
                 <span aria-hidden="true" className="text-[#f6d27a]">↗</span>
               </a>
             </div>
