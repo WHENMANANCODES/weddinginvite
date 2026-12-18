@@ -350,7 +350,6 @@ export default function App() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-display text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
               >
                 View Directions
-                <span aria-hidden="true" className="text-[#f6d27a]">?</span>
               </a>
             </div>
           </div>
