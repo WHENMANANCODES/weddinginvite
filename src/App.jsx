@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
@@ -240,11 +240,8 @@ export default function App() {
             {/* Couple Names */}
             <div className="mx-auto my-8 max-w-6xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/95 p-2.5 shadow-[0_16px_48px_rgba(74,10,24,0.24),0_0_28px_rgba(246,210,122,0.28)] backdrop-blur-md sm:p-4">
               <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-2 py-5 sm:px-6 sm:py-8">
-                <p className="mb-1 text-[0.6rem] font-bold tracking-[0.28em] text-[#8a6212] uppercase sm:text-xs">
-                  We Welcome You
-                </p>
                 <p className="mb-2 text-[0.6rem] font-bold tracking-[0.28em] text-[#8a6212] uppercase sm:text-xs">
-                  The Wedding Of
+                  We Welcome You to the Wedding Of
                 </p>
                 <h1
                   style={{ transitionDelay: '250ms' }}
@@ -280,15 +277,18 @@ export default function App() {
             </div>
 
             {!intro && showScrollCue && (
-              <div
-                className="scroll-cue pointer-events-none fixed bottom-5 left-1/2 z-[69] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base"
+              <button
+                type="button"
+                onClick={() => lenis.current?.scrollTo('#countdown', { duration: 1.2 })}
+                aria-label="नीचे स्क्रोल करें"
+                className="scroll-cue pointer-events-auto cursor-pointer fixed bottom-5 left-1/2 z-[69] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base"
                 style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-bounce text-[#f6d27a]" fill="none">
                   <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <span>नीचे स्क्रॉल करें</span>
-              </div>
+                <span>नीचे स्क्रोल करें</span>
+              </button>
             )}
 
           </div>
@@ -297,7 +297,7 @@ export default function App() {
 
         {/* ================= COUNTDOWN ================= */}
 
-        <section className="px-3 py-12 sm:px-6 sm:py-24">
+        <section id="countdown" className="px-3 py-12 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-5xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/95 p-2.5 shadow-[0_18px_55px_rgba(74,10,24,0.28)] backdrop-blur-md sm:p-4">
             <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-1.5 py-7 sm:px-6 sm:py-10">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#164e52]/20 bg-[#164e52]/10 px-3.5 py-1.5 text-[0.65rem] font-bold tracking-[0.2em] text-[#164e52] uppercase sm:text-xs">
@@ -350,7 +350,7 @@ export default function App() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-display text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
               >
                 View Directions
-                <span aria-hidden="true" className="text-[#f6d27a]">↗</span>
+                <span aria-hidden="true" className="text-[#f6d27a]">?</span>
               </a>
             </div>
           </div>
@@ -362,18 +362,6 @@ export default function App() {
       {/* Shown only after the envelope intro, so it never sits on top of it */}
 
       {!intro && <WishLanterns showButton={atPageEnd} />}
-
-      {/* ================= MUSIC BUTTON ================= */}
-
-      {!intro && (
-        <button
-          onClick={toggleMusic}
-          aria-label="Toggle music"
-          className="fixed right-5 bottom-5 z-40 grid h-12 w-12 place-items-center rounded-full border-2 border-[#762D45] bg-[#103B40] text-lg text-[#FFF9EF] shadow-[0_5px_20px_rgba(16,59,64,0.3)] transition-all duration-300 hover:scale-110 hover:bg-[#762D45] active:scale-95"
-        >
-          {paused ? '🔇' : '🎵'}
-        </button>
-      )}
 
     </>
   )

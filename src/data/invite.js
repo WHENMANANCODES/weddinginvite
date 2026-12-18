@@ -20,18 +20,18 @@ export const invite = {
       label: 'Saturday, 30 January 2027',
       labelHi: 'शनिवार · 30 जनवरी 2027',
       events: [
-        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Ganesh Sthapana & Haldi Ceremony', titleHi: 'गणपति स्थापना / हल्दी' },
-        { time: '1:30 PM', timeHi: 'दोपहर 1:30 बजे', title: 'Wedding Rituals (Lagna Dastur)', titleHi: 'लग्न दस्तूर' },
-        { time: '7:00 PM', timeHi: 'सायं. 7:00 बजे', title: "Ladies' Sangeet", titleHi: 'महिला संगीत' },
+        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Haldi, Hustle and Carnival', titleHi: 'गणपति स्थापना / हल्दी' },
+        { time: '1:30 PM', timeHi: 'दोपहर 1:30 बजे', title: 'Lagna Dastur', titleHi: 'लग्न दस्तूर' },
+        { time: '7:00 PM', timeHi: 'सायं. 7:00 बजे', title: "Musical Night", titleHi: 'महिला संगीत' },
       ],
     },
     {
       label: 'Sunday, 31 January 2027',
       labelHi: 'रविवार · 31 जनवरी 2027',
       events: [
-        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Mandap Ceremony & Mayra', titleHi: 'मण्डप एवं मायरा' },
+        { time: '9:15 AM', timeHi: 'प्रातः 9:15 बजे', title: 'Mandap & Mayra', titleHi: 'मण्डप एवं मायरा' },
         { time: '3:00 PM', timeHi: 'दोपहर 3:00 बजे', title: "Groom's Procession", titleHi: 'वर निकासी', note: 'The baraat will arrive at the toran at 4:00 PM.' },
-        { time: '5:00 PM onwards', timeHi: 'सायं. 5:00 बजे से आपके आगमन तक', title: 'Blessing Ceremony & Dinner', titleHi: 'आशीर्वाद समारोह एवं प्रीतिभोज' },
+        { time: '5:00 PM onwards', timeHi: 'सायं. 5:00 बजे से आपके आगमन तक', title: 'Reception', titleHi: 'आशीर्वाद समारोह एवं प्रीतिभोज' },
         { time: '11:45 PM', timeHi: 'रात्रि 11:45 बजे', title: 'Wedding Ceremony', titleHi: 'शुभ लग्न' },
       ],
     },
