@@ -135,13 +135,20 @@ export default function App() {
           <div className="w-full max-w-7xl">
 
             {/* Sanskrit Shloka */}
-            <p
-              className={`${rise} font-hindi text-base font-semibold leading-relaxed tracking-wide text-[#103B40] [text-shadow:0_1px_10px_rgba(255,249,239,0.95)] sm:text-xl md:text-2xl`}
-            >
-              {invite.shloka[0]}
-              <br />
-              {invite.shloka[1]}
-            </p>
+            <div className={`${rise} mx-auto max-w-4xl rounded-3xl border-2 border-[#c9962f] bg-[#fff9ef]/[0.97] p-2 shadow-[0_12px_38px_rgba(16,59,64,0.2),0_0_24px_rgba(246,210,122,0.25)] backdrop-blur-md sm:p-3`}>
+              <div className="rounded-[1.35rem] border border-dashed border-[#762d45]/45 px-3 py-4 sm:px-8 sm:py-6">
+                <div aria-hidden="true" className="mx-auto mb-3 flex w-24 items-center justify-center gap-2 sm:mb-4 sm:w-32">
+                  <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c9962f]" />
+                  <span className="h-2 w-2 rotate-45 bg-[#c9962f]" />
+                  <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c9962f]" />
+                </div>
+                <p className="font-hindi text-sm font-bold leading-relaxed tracking-normal text-[#103b40] sm:text-xl md:text-2xl">
+                  {invite.shloka[0]}
+                  <br />
+                  {invite.shloka[1]}
+                </p>
+              </div>
+            </div>
 
             {/* Burgundy Divider */}
             <div className="mx-auto my-8 h-[2px] w-28 bg-[#762D45] shadow-[0_1px_5px_rgba(255,249,239,0.8)]" />
@@ -149,6 +156,9 @@ export default function App() {
             {/* Couple Names */}
             <div className="mx-auto my-8 max-w-6xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/95 p-2.5 shadow-[0_16px_48px_rgba(74,10,24,0.24),0_0_28px_rgba(246,210,122,0.28)] backdrop-blur-md sm:p-4">
               <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-2 py-5 sm:px-6 sm:py-8">
+                <p className="mb-1 text-[0.6rem] font-bold tracking-[0.28em] text-[#8a6212] uppercase sm:text-xs">
+                  We Welcome You
+                </p>
                 <p className="mb-2 text-[0.6rem] font-bold tracking-[0.28em] text-[#8a6212] uppercase sm:text-xs">
                   The Wedding Of
                 </p>
@@ -174,19 +184,16 @@ export default function App() {
                 >
                   {invite.tagline}
                 </p>
+
+                {/* Wedding Date */}
+                <p
+                  style={{ transitionDelay: '750ms' }}
+                  className={`${rise} mx-auto mt-5 inline-flex max-w-full items-center justify-center rounded-full border-2 border-[#c9962f] bg-[#fff9ef]/95 px-4 py-2.5 font-hindi text-sm font-bold tracking-normal text-[#762D45] shadow-[0_6px_24px_rgba(74,10,24,0.2),0_0_18px_rgba(246,210,122,0.45)] sm:px-7 sm:py-3 sm:text-xl md:text-2xl`}
+                >
+                  {invite.dateLabel}
+                </p>
               </div>
             </div>
-
-            {/* Burgundy Divider */}
-            <div className="mx-auto my-8 h-[2px] w-28 bg-[#762D45] shadow-[0_1px_5px_rgba(255,249,239,0.8)]" />
-
-            {/* Wedding Date */}
-            <p
-              style={{ transitionDelay: '750ms' }}
-              className={`${rise} mx-auto mt-2 inline-flex max-w-full items-center justify-center rounded-full border-2 border-[#c9962f] bg-[#fff9ef]/95 px-4 py-2.5 font-hindi text-sm font-bold tracking-normal text-[#762D45] shadow-[0_6px_24px_rgba(74,10,24,0.2),0_0_18px_rgba(246,210,122,0.45)] sm:px-7 sm:py-3 sm:text-xl md:text-2xl`}
-            >
-              {invite.dateLabel}
-            </p>
 
             {!intro && (
               <div className="scroll-cue mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
@@ -225,31 +232,39 @@ export default function App() {
 
         {/* ================= VENUE SECTION ================= */}
 
-        <section className="px-6 py-20 text-center">
+        <section className="px-3 py-16 text-center sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-2xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/[0.98] p-2.5 shadow-[0_18px_50px_rgba(16,59,64,0.2),0_0_28px_rgba(246,210,122,0.25)] backdrop-blur-md sm:p-4">
+            <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-4 py-8 sm:px-8 sm:py-10">
+              <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#c9962f] bg-[#6d1748] px-5 py-2 text-xs font-bold tracking-[0.22em] text-[#fff9ef] shadow-[0_5px_16px_rgba(74,10,24,0.2)] sm:text-sm">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-[#f6d27a]" fill="none">
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+                VENUE
+              </div>
 
-          <div className="mx-auto max-w-xl rounded-3xl border border-[#762D45]/50 bg-[#FFF9EF]/90 px-6 py-12 shadow-[0_12px_40px_rgba(16,59,64,0.12)]">
+              <p className="font-hindi text-3xl font-bold leading-tight text-[#103b40] sm:text-5xl">
+                {invite.venue.name}
+              </p>
 
-            <p className="mb-3 font-display text-3xl font-bold text-[#103B40]">
-              {invite.venue.name}
-            </p>
+              <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#164e52]/20 bg-[#164e52]/[0.06] px-4 py-3 font-hindi text-base font-semibold leading-relaxed text-[#49303f] sm:text-xl">
+                {invite.venue.city}
+              </p>
 
-            <p className="mb-3 text-lg font-semibold text-[#514943]">
-              {invite.venue.city}
-            </p>
+              <p className="mx-auto mb-8 mt-4 max-w-lg font-hindi text-sm italic leading-relaxed text-[#786858] sm:text-lg">
+                {invite.venue.note}
+              </p>
 
-            <p className="mb-8 text-base italic text-[#786858]">
-              {invite.venue.note}
-            </p>
-
-            <a
-              href={invite.venue.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#103B40] bg-[#103B40] px-9 py-3 font-semibold tracking-wide text-[#FFF9EF] shadow-md transition-all duration-300 hover:border-[#762D45] hover:bg-[#762D45] hover:text-white active:scale-95"
-            >
-              रास्ता देखें
-            </a>
-
+              <a
+                href={invite.venue.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-hindi text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
+              >
+                रास्ता देखें
+                <span aria-hidden="true" className="text-[#f6d27a]">↗</span>
+              </a>
+            </div>
           </div>
         </section>
 
