@@ -252,6 +252,9 @@ export default function Schedule() {
         <div className="rounded-[1.2rem] border border-dashed border-[#762d45]/45 px-3 py-5 sm:px-7 sm:py-6">
           <p className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-[#c9962f] bg-[#6d1748] px-4 py-2 text-center font-hindi text-base font-semibold text-[#fff9ef] shadow-[0_5px_16px_rgba(74,10,24,0.2)] sm:text-lg">
             एक नज़र में
+            <span className="font-display text-sm italic text-[#f6d27a] sm:text-base">
+              At a glance
+            </span>
           </p>
 
           <ul className="space-y-3">
