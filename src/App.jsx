@@ -147,32 +147,49 @@ export default function App() {
             <div className="mx-auto my-8 h-[2px] w-28 bg-[#762D45] shadow-[0_1px_5px_rgba(255,249,239,0.8)]" />
 
             {/* Couple Names */}
-            <h1
-              style={{ transitionDelay: '250ms' }}
-              className={`${rise} my-8 flex flex-col items-center font-display text-[clamp(3.2rem,12vw,8rem)] font-bold leading-[1.1] tracking-tight text-[#103B40] [text-shadow:0_2px_12px_rgba(255,249,239,0.95),0_1px_2px_rgba(255,249,239,0.8)] sm:flex-row sm:justify-center sm:gap-5`}
-            >
-              <span>{invite.groom}</span>
+            <div className="mx-auto my-8 max-w-6xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/95 p-2.5 shadow-[0_16px_48px_rgba(74,10,24,0.24),0_0_28px_rgba(246,210,122,0.28)] backdrop-blur-md sm:p-4">
+              <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-2 py-5 sm:px-6 sm:py-8">
+                <p className="mb-2 text-[0.6rem] font-bold tracking-[0.28em] text-[#8a6212] uppercase sm:text-xs">
+                  The Wedding Of
+                </p>
+                <h1
+                  style={{ transitionDelay: '250ms' }}
+                  className={`${rise} mb-3 flex flex-col items-center font-display text-[clamp(3rem,11vw,7.5rem)] font-bold leading-[1.05] tracking-tight text-[#103B40] [text-shadow:0_2px_10px_rgba(201,150,47,0.2)] sm:flex-row sm:justify-center sm:gap-5`}
+                >
+                  <span>{invite.groom}</span>
 
-              <span className="font-display text-[#762D45] [text-shadow:0_2px_10px_rgba(255,249,239,0.95)]">
-                &amp;
-              </span>
+                  <span className="font-display text-[#762D45] [text-shadow:0_2px_10px_rgba(201,150,47,0.2)]">
+                    &amp;
+                  </span>
 
-              <span>{invite.bride}</span>
-            </h1>
+                  <span>{invite.bride}</span>
+                </h1>
 
-            {/* Tagline */}
-            <p
-              style={{ transitionDelay: '500ms' }}
-              className={`${rise} font-display text-xl font-semibold italic text-[#443B35] [text-shadow:0_1px_10px_rgba(255,249,239,0.95)] sm:text-3xl md:text-4xl`}
-            >
-              {invite.tagline}
-            </p>
+                <div className="mx-auto mb-3 h-px w-20 bg-gradient-to-r from-transparent via-[#c9962f] to-transparent sm:w-32" />
+
+                {/* Tagline */}
+                <p
+                  style={{ transitionDelay: '500ms' }}
+                  className={`${rise} font-hindi text-lg font-semibold text-[#493B35] sm:text-2xl md:text-3xl`}
+                >
+                  {invite.tagline}
+                </p>
+              </div>
+            </div>
 
             {/* Burgundy Divider */}
             <div className="mx-auto my-8 h-[2px] w-28 bg-[#762D45] shadow-[0_1px_5px_rgba(255,249,239,0.8)]" />
 
+            {/* Wedding Date */}
+            <p
+              style={{ transitionDelay: '750ms' }}
+              className={`${rise} mx-auto mt-2 inline-flex max-w-full items-center justify-center rounded-full border-2 border-[#c9962f] bg-[#fff9ef]/95 px-4 py-2.5 font-hindi text-sm font-bold tracking-normal text-[#762D45] shadow-[0_6px_24px_rgba(74,10,24,0.2),0_0_18px_rgba(246,210,122,0.45)] sm:px-7 sm:py-3 sm:text-xl md:text-2xl`}
+            >
+              {invite.dateLabel}
+            </p>
+
             {!intro && (
-              <div className="scroll-cue mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
+              <div className="scroll-cue mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-bounce text-[#f6d27a]" fill="none">
                   <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -180,28 +197,26 @@ export default function App() {
               </div>
             )}
 
-            {/* Wedding Date */}
-            <p
-              style={{ transitionDelay: '750ms' }}
-              className={`${rise} font-display text-base font-bold tracking-[0.15em] text-[#762D45] [text-shadow:0_1px_10px_rgba(255,249,239,0.98)] sm:text-xl sm:tracking-[0.22em] md:text-2xl`}
-            >
-              {invite.dateLabel}
-            </p>
-
           </div>
 
         </section>
 
         {/* ================= COUNTDOWN ================= */}
 
-        <section className="px-6 py-16 sm:py-24">
-
-          <h2 className="mb-10 text-center font-display text-3xl font-bold text-[#103B40] [text-shadow:0_1px_8px_rgba(255,249,239,0.95)] sm:text-4xl">
-            शुभ घड़ी आने में
-          </h2>
-
-          <Countdown target={invite.date} />
-
+        <section className="px-3 py-12 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-5xl rounded-[2rem] border-2 border-[#c9962f] bg-[#fff9ef]/95 p-2.5 shadow-[0_18px_55px_rgba(74,10,24,0.28)] backdrop-blur-md sm:p-4">
+            <div className="rounded-[1.5rem] border border-dashed border-[#762d45]/45 px-1.5 py-7 sm:px-6 sm:py-10">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#164e52]/20 bg-[#164e52]/10 px-3.5 py-1.5 text-[0.65rem] font-bold tracking-[0.2em] text-[#164e52] uppercase sm:text-xs">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#c9962f] shadow-[0_0_8px_rgba(201,150,47,0.8)]" />
+                Wedding Countdown
+              </div>
+              <h2 className="mb-2 text-center font-hindi text-2xl font-bold leading-tight text-[#103b40] sm:text-4xl md:text-5xl">
+                शुभ घड़ी आने में
+              </h2>
+              <div className="mx-auto mb-7 h-1 w-16 rounded-full bg-gradient-to-r from-[#c9962f] via-[#e0306e] to-[#c9962f] sm:mb-9 sm:w-24" />
+              <Countdown target={invite.date} />
+            </div>
+          </div>
         </section>
 
         {/* ================= WEDDING SCHEDULE ================= */}
@@ -260,6 +275,7 @@ export default function App() {
     </>
   )
 }
+
 
 
 

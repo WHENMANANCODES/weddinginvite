@@ -17,10 +17,13 @@ const C = {
   plum: '#49303F',
 }
 
-const DEV = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९']
+const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+const displayDigits = (value) =>
+  String(value).replace(/\d/g, (digit) => DIGITS[Number(digit)])
 
 const dev = (n) =>
-  String(n).split('').map((c) => DEV[+c]).join('')
+  String(n).split('').map((c) => DIGITS[+c]).join('')
 
 // Parts of the day in Hindi
 const period = (t = '') => {
@@ -223,25 +226,22 @@ export default function Schedule() {
       className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24"
     >
       {/* Section heading */}
-      <header className="sch-head text-center">
+      <header className="sch-head mx-auto max-w-2xl rounded-3xl border-2 border-[#c9962f] bg-[#fff9ef]/95 px-4 py-7 text-center shadow-[0_16px_42px_rgba(74,10,24,0.22)] backdrop-blur-md sm:px-8 sm:py-9">
+        <div className="rounded-[1.35rem] border border-dashed border-[#762d45]/40 px-3 py-5 sm:px-6 sm:py-6">
         <Lotus className="mx-auto h-10 w-10" />
 
         <h2
           id="schedule-title"
-          className="mt-3 font-display text-4xl text-[#6D1748] sm:text-5xl"
+          className="mt-3 font-hindi text-3xl font-bold leading-tight text-[#6D1748] sm:text-5xl"
         >
           मांगलिक कार्यक्रम
         </h2>
 
-        <p className="mt-2 font-display text-base italic tracking-[0.2em] text-[#A8245A]">
+        <p className="mt-2 font-display text-sm font-semibold italic tracking-[0.16em] text-[#A8245A] sm:text-base sm:tracking-[0.2em]">
           Wedding Schedule
         </p>
 
-        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#49303F]">
-          {days.length > 1
-            ? `${days.length} chapters of celebration. Each one lists the ceremonies in the order they happen, with the time beside it.`
-            : 'The ceremonies in the order they happen, with the time beside each.'}
-        </p>
+        </div>
       </header>
 
       {/* At a glance */}
@@ -269,12 +269,12 @@ export default function Schedule() {
 
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-lg text-[#6D1748] transition-colors group-hover:text-[#E83E75]">
-                      {d.label}
+                      {displayDigits(d.label)}
                     </span>
 
                     {d.date && (
                       <span className="block text-xs tracking-wide text-[#A8245A]">
-                        {d.date}
+                        {displayDigits(d.date)}
                       </span>
                     )}
 
@@ -282,7 +282,7 @@ export default function Schedule() {
                       {d.events.map((e) => (
                         <span key={e.title}>
                           <b className="font-semibold text-[#6D1748]">
-                            {e.time}
+                            {displayDigits(e.time)}
                           </b>{' '}
                           {e.title}
                         </span>
@@ -318,20 +318,19 @@ export default function Schedule() {
                 id={`chapter-title-${di}`}
                 className="mt-2 font-display text-3xl text-[#6D1748] sm:text-4xl"
               >
-                {d.label}
+                {displayDigits(d.label)}
               </h3>
 
               {(d.date || d.venue) && (
                 <p className="mt-3 text-sm text-[#49303F]">
-                  {d.date}
+                  {displayDigits(d.date)}
                   {d.date && d.venue ? ' • ' : ''}
                   {d.venue}
                 </p>
               )}
 
               <p className="mt-2 text-xs italic text-[#A8245A]">
-                {d.events.length}{' '}
-                {d.events.length === 1 ? 'ceremony' : 'ceremonies'}
+                {displayDigits(d.events.length)} रस्में
               </p>
             </header>
 
@@ -353,7 +352,7 @@ export default function Schedule() {
                     {/* Desktop time */}
                     <div className="event-time hidden pt-[1.15rem] pr-3 text-right sm:block">
                       <p className="font-display text-xl leading-none text-[#6D1748]">
-                        {e.time}
+                        {displayDigits(e.time)}
                       </p>
 
                       {part && (
@@ -387,7 +386,7 @@ export default function Schedule() {
 
                         {/* Mobile time */}
                         <p className="mb-1 text-sm font-semibold tracking-wide text-[#A8245A] sm:hidden">
-                          {e.time}
+                          {displayDigits(e.time)}
                           {part && (
                             <span className="ml-2 font-normal">
                               {part}
@@ -426,7 +425,7 @@ export default function Schedule() {
                         {/* Event note */}
                         {e.note && (
                           <p className="mt-3 border-l-[3px] border-[#E83E75] pl-3 text-sm italic leading-relaxed text-[#49303F]">
-                            {e.note}
+                            {displayDigits(e.note)}
                           </p>
                         )}
                       </div>

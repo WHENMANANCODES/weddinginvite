@@ -86,10 +86,10 @@ export default function Countdown({ target, caption = 'शुभ घड़ी �
         </div>
       )}
 
-      <div className="flex items-start justify-center gap-2 sm:gap-5">
+      <div className="flex items-start justify-center gap-1 sm:gap-5">
         {left.parts.map((p, i) => (
-          <div key={p.en} className="flex items-start gap-2 sm:gap-5">
-            <div className="flex w-[4.3rem] flex-col items-center sm:w-28">
+          <div key={p.en} className="flex items-start gap-1 sm:gap-5">
+            <div className="flex w-[3.35rem] flex-col items-center sm:w-28">
               <div className="relative aspect-[100/130] w-full drop-shadow-[0_10px_18px_rgba(122,18,48,0.28)]">
                 <svg aria-hidden viewBox="0 0 100 130" className="absolute inset-0 h-full w-full">
                   <path d={OUTER} fill="url(#cd-tile)" stroke="#c9962f" strokeWidth="2.2" />
@@ -100,7 +100,7 @@ export default function Countdown({ target, caption = 'शुभ घड़ी �
                   {/* key re-mounts the digits each tick so the change is animated */}
                   <span
                     key={p.value}
-                    className="cd-digit font-display text-[1.65rem] leading-none sm:text-[2.9rem]"
+                    className="cd-digit font-display text-[1.45rem] leading-none sm:text-[2.9rem]"
                     style={{
                       background: 'linear-gradient(180deg,#fff3c4 0%,#e6b84a 55%,#b8862a 100%)',
                       WebkitBackgroundClip: 'text',
@@ -114,13 +114,13 @@ export default function Countdown({ target, caption = 'शुभ घड़ी �
               </div>
 
               <p className="mt-2.5 font-display text-sm leading-none text-[#7a1230] sm:text-lg">{p.hi}</p>
-              <p className="mt-1 text-[0.6rem] tracking-[0.25em] text-[#8a6212] uppercase sm:text-xs">{p.en}</p>
+              <p className="mt-1 text-[0.48rem] tracking-[0.12em] text-[#8a6212] uppercase sm:text-xs sm:tracking-[0.25em]">{p.en}</p>
             </div>
 
             {i < left.parts.length - 1 && (
               <span
                 aria-hidden
-                className="mt-[3.2rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9962f] sm:mt-[5.2rem] sm:h-2 sm:w-2"
+                className="mt-[2.7rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9962f] sm:mt-[5.2rem] sm:h-2 sm:w-2"
               />
             )}
           </div>
