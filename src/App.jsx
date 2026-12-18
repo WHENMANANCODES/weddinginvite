@@ -179,8 +179,8 @@ export default function App() {
   const handleMapsClick = () => {
     suppressAudioStart.current = true
     const a = audio.current
-    if (a && !a.paused) {
-      resumeAudioOnReturn.current = true
+    resumeAudioOnReturn.current = Boolean(a && !a.paused)
+    if (a) {
       a.pause()
       setPaused(true)
     }
