@@ -21,6 +21,8 @@ export default function App() {
 
   const lenis = useRef(null)
   const audio = useRef(null)
+  const resumeAudioOnReturn = useRef(false)
+  const suppressAudioStart = useRef(false)
   const scrollCueShownAt = useRef(0)
   const scrollCueHideTimer = useRef(null)
   const scrollCueIsVisible = useRef(false)
@@ -90,23 +92,23 @@ export default function App() {
       events.forEach((e) => window.removeEventListener(e, start))
     }
 
-    let resumeAfterReturn = false
-
     const pauseWhenLeaving = () => {
       if (!a.paused) {
-        resumeAfterReturn = true
+        resumeAudioOnReturn.current = true
         a.pause()
         setPaused(true)
       }
     }
 
     const resumeWhenReturning = () => {
-      if (document.hidden || !resumeAfterReturn) return
-      resumeAfterReturn = false
+      if (document.hidden) return
+      suppressAudioStart.current = false
+      if (!resumeAudioOnReturn.current) return
+      resumeAudioOnReturn.current = false
       a.play()
         .then(() => setPaused(false))
         .catch(() => {
-          resumeAfterReturn = true
+          resumeAudioOnReturn.current = true
         })
     }
 
@@ -116,6 +118,7 @@ export default function App() {
     }
 
     function start() {
+      if (suppressAudioStart.current) return
       a.play()
         .then(() => {
           setPaused(false)
@@ -163,12 +166,28 @@ export default function App() {
     if (!a) return
 
     if (a.paused) {
+      resumeAudioOnReturn.current = false
       a.play().catch(() => {})
       setPaused(false)
     } else {
+      resumeAudioOnReturn.current = false
       a.pause()
       setPaused(true)
     }
+  }
+
+  const handleMapsClick = () => {
+    suppressAudioStart.current = true
+    const a = audio.current
+    if (a && !a.paused) {
+      resumeAudioOnReturn.current = true
+      a.pause()
+      setPaused(true)
+    }
+
+    window.setTimeout(() => {
+      if (!document.hidden) suppressAudioStart.current = false
+    }, 1500)
   }
 
   // Reveal animation
@@ -325,6 +344,7 @@ export default function App() {
 
               <a
                 href={invite.venue.mapsUrl}
+                onClick={handleMapsClick}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#c9962f] bg-[#103b40] px-8 py-3 font-hindi text-base font-bold tracking-wide text-[#fff9ef] shadow-[0_8px_20px_rgba(16,59,64,0.25)] transition-all duration-300 hover:bg-[#762d45] active:scale-95 sm:px-10 sm:text-lg"
