@@ -16,6 +16,7 @@ export default function App() {
   const [intro, setIntro] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [atPageEnd, setAtPageEnd] = useState(false)
 
   const lenis = useRef(null)
   const audio = useRef(null)
@@ -30,7 +31,11 @@ export default function App() {
     l.stop()
     lenis.current = l
 
-    l.on('scroll', () => ScrollTrigger.update())
+    l.on('scroll', ({ scroll }) => {
+      ScrollTrigger.update()
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      setAtPageEnd(scroll >= maxScroll - 48)
+    })
 
     const tick = (t) => l.raf(t * 1000)
 
@@ -196,7 +201,7 @@ export default function App() {
             </div>
 
             {!intro && (
-              <div className="scroll-cue mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
+              <div className="scroll-cue pointer-events-none mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-[#f6d27a]/80 bg-[#103B40]/95 px-4 py-2.5 text-sm font-semibold tracking-wide text-[#FFF9EF] shadow-[0_0_12px_rgba(246,210,122,0.75),0_0_24px_rgba(246,210,122,0.4)] sm:text-base">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-bounce text-[#f6d27a]" fill="none">
                   <path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -273,7 +278,7 @@ export default function App() {
       {/* ================= WISH LANTERNS ================= */}
       {/* Shown only after the envelope intro, so it never sits on top of it */}
 
-      {!intro && <WishLanterns />}
+      {!intro && <WishLanterns showButton={atPageEnd} />}
 
       {/* ================= MUSIC BUTTON ================= */}
 

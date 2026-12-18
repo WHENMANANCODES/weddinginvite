@@ -290,7 +290,7 @@ function Lantern({ d, onDone }) {
 
 // ================= WISH LANTERNS =================
 
-export default function WishLanterns() {
+export default function WishLanterns({ showButton = true }) {
   const [lanterns, setLanterns] = useState([])
 
   const btn = useRef(null)
@@ -349,32 +349,31 @@ export default function WishLanterns() {
         ))}
       </div>
 
-      {/* Wish button */}
-      <div
-        className="pointer-events-none fixed inset-x-0 z-[70] flex justify-center"
-        style={{
-          bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
-        }}
-      >
+      {/* Wish button appears after reaching the end of the invitation */}
+      {showButton && (
+        <div
+          className="pointer-events-none fixed inset-x-0 z-[70] flex justify-center px-4"
+          style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
+        >
         <button
           ref={btn}
           type="button"
           onClick={release}
           className="
             pointer-events-auto
-            flex min-h-12 items-center gap-3
+            flex min-h-14 items-center gap-3
             rounded-full
-            border border-[#B99A78]/50
-            bg-[#FFFAF1]/95
-            px-5 py-2.5
-            shadow-[0_8px_28px_rgba(64,45,30,0.16)]
+            border-2 border-[#f6d27a]
+            bg-gradient-to-r from-[#6d1748] to-[#164e52]
+            px-6 py-3
+            shadow-[0_0_0_3px_rgba(255,249,239,0.9),0_0_24px_rgba(201,150,47,0.65)]
             transition-all duration-300
-            hover:border-[#A7835E]
-            hover:scale-105
+            cursor-pointer
+            hover:scale-105 hover:shadow-[0_0_0_4px_rgba(255,249,239,0.95),0_0_32px_rgba(201,150,47,0.8)]
             active:scale-95
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-[#A7835E]
+            focus-visible:ring-[#f6d27a]
           "
         >
           {/* Minimal lantern icon */}
@@ -386,18 +385,18 @@ export default function WishLanterns() {
             <path
               d="M12 2.5C7 2.5 4 8 4 14c0 6 3 9 8 9s8-3 8-9c0-6-3-11.5-8-11.5Z"
               fill="#F4E6CE"
-              stroke="#A7835E"
+              stroke="#f6d27a"
               strokeWidth="1"
             />
             <path
               d="M7 5.5v14M17 5.5v14"
-              stroke="#C7A982"
+              stroke="#f6d27a"
               strokeWidth=".65"
               opacity=".7"
             />
             <path
               d="M8 24h8l-1 3H9Z"
-              fill="#B99A78"
+              fill="#f6d27a"
             />
             <circle
               cx="12"
@@ -408,15 +407,16 @@ export default function WishLanterns() {
           </svg>
 
           <span className="text-left leading-tight">
-            <span className="block font-display text-base font-semibold text-[#76533D]">
+            <span className="block font-hindi text-base font-bold text-[#fff9ef] sm:text-lg">
               शुभकामनाएँ दें
             </span>
-            <span className="block text-[0.62rem] tracking-[0.28em] text-[#A7835E] uppercase">
-              Wish them
+            <span className="block font-hindi text-xs text-[#f6d27a] sm:text-sm">
+              दीप जलाने के लिए टैप करें
             </span>
           </span>
         </button>
-      </div>
+        </div>
+      )}
     </>
   )
 }
