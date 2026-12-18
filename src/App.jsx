@@ -8,7 +8,6 @@ import RomanticBackground from './components/RomanticBackground'
 import EnvelopeIntro from './components/EnvelopeIntro'
 import Countdown from './components/Countdown'
 import Schedule from './components/Schedule'
-import Families from './components/Families'
 import WishLanterns from './components/WishLanterns'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -238,10 +237,6 @@ export default function App() {
 
           </div>
         </section>
-
-        {/* ================= FAMILY SECTION ================= */}
-
-        <Families />
 
       </main>
 

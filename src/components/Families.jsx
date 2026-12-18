@@ -5,13 +5,13 @@ import { invite } from '../data/invite'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Wedding palette:
-// Peacock Teal: #164E52
-// Deep Teal: #103B40
-// Royal Burgundy: #762D45
-// Muted Rose: #C77983
-// Warm Ivory: #FFF9EF
-// Warm Charcoal: #514943
+// Wedding palette (kaun sa rang kahan use hua):
+// Deep Teal   #103B40 -> invitation box background (strong contrast)
+// Peacock Teal #164E52 -> groom side (वर पक्ष)
+// Royal Burgundy #762D45 -> bride side (वधू पक्ष) + headings
+// Muted Rose  #C77983 -> sirf decoration (text ke liye nahi, contrast kam hai)
+// Warm Ivory  #FFF9EF -> page background / dark box par text
+// Warm Charcoal #514943 -> body text
 
 // Decorative Lotus
 function Lotus({ className = 'h-7 w-7' }) {
@@ -32,29 +32,12 @@ function Lotus({ className = 'h-7 w-7' }) {
           fillOpacity=".65"
         />
       ))}
-
       <circle r="4.5" fill="#762D45" stroke="none" />
     </svg>
   )
 }
 
-// Decorative divider
-function Divider({ children }) {
-  return (
-    <div
-      aria-hidden
-      className="flex items-center justify-center gap-3"
-    >
-      <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#762D45] sm:w-24" />
-
-      {children || <Lotus className="h-6 w-6" />}
-
-      <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#762D45] sm:w-24" />
-    </div>
-  )
-}
-
-// Wedding rings animation
+// Wedding rings
 function Rings() {
   const ring = (cx, cls) => (
     <circle
@@ -97,28 +80,52 @@ function Rings() {
   )
 }
 
-// Family member names
-function Name({ prefix, name }) {
-  return (
-    <div className="fam">
-      <h3 className="font-display text-4xl leading-tight text-[#164E52] sm:text-5xl">
-        <span className="block text-lg font-semibold text-[#762D45] sm:text-xl">
-          {prefix}
-        </span>
+// Ek side ka card (वर पक्ष / वधू पक्ष)
+// tone: 'teal' ya 'rose'
+function SideCard({ tone, label, children }) {
+  const t =
+    tone === 'teal'
+      ? {
+          wrap: 'border-[#164E52]/30 bg-[#164E52]/[0.06]',
+          pill: 'bg-[#164E52] text-[#FFF9EF]',
+          line: 'to-[#164E52]',
+        }
+      : {
+          wrap: 'border-[#762D45]/30 bg-[#762D45]/[0.06]',
+          pill: 'bg-[#762D45] text-[#FFF9EF]',
+          line: 'to-[#762D45]',
+        }
 
+  return (
+    <div
+      className={`fam relative rounded-2xl border px-5 pb-9 pt-12 sm:px-10 ${t.wrap}`}
+    >
+      {/* Side label */}
+      <span
+        className={`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full px-6 py-1.5 font-display text-base font-semibold tracking-wide shadow-sm sm:text-lg ${t.pill}`}
+      >
+        {label}
+      </span>
+
+      {children}
+    </div>
+  )
+}
+
+// Naam: chhota prefix + bada naam
+function Name({ prefix, name, color }) {
+  return (
+    <div className="mt-6">
+      <p className="font-display text-lg font-semibold text-[#514943] sm:text-xl">
+        {prefix}
+      </p>
+
+      <h3
+        className="mt-1 font-display text-4xl font-bold leading-tight sm:text-5xl"
+        style={{ color }}
+      >
         {name}
       </h3>
-
-      <div
-        aria-hidden
-        className="mx-auto mt-4 flex items-center justify-center gap-2"
-      >
-        <span className="h-[2px] w-16 bg-gradient-to-r from-transparent to-[#762D45]" />
-
-        <span className="h-2 w-2 rotate-45 bg-[#C77983]" />
-
-        <span className="h-[2px] w-16 bg-gradient-to-l from-transparent to-[#762D45]" />
-      </div>
     </div>
   )
 }
@@ -126,39 +133,27 @@ function Name({ prefix, name }) {
 export default function Families() {
   const root = useRef(null)
 
-  const {
-    groomFamily: g = {},
-    brideFamily: b = {},
-  } = invite
+  const { groomFamily: g = {}, brideFamily: b = {} } = invite
 
   // GSAP animations
   useEffect(() => {
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-
-      // Family sections fade and slide in
+      // Cards / blocks halka sa slide-up
       gsap.utils.toArray('.fam').forEach((el) => {
         gsap.from(el, {
-          y: 30,
+          y: 28,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.8,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-          },
+          scrollTrigger: { trigger: el, start: 'top 90%' },
         })
       })
 
-      // Wedding rings glide together
+      // Rings paas aate hain
       const join = {
-        scrollTrigger: {
-          trigger: '.fm-rings',
-          start: 'top 88%',
-        },
+        scrollTrigger: { trigger: '.fm-rings', start: 'top 88%' },
       }
 
       gsap.from('.fm-a', {
@@ -180,7 +175,6 @@ export default function Families() {
         transformOrigin: '50% 50%',
         ...join,
       })
-
     }, root)
 
     return () => ctx.revert()
@@ -192,84 +186,84 @@ export default function Families() {
       aria-label="Families"
       className="mx-auto max-w-3xl px-5 py-20 text-center text-[#514943] sm:px-6 sm:py-28"
     >
-
-      {/* Salutation */}
+      {/* 1. Salutation */}
       <div className="fam">
-        <Lotus className="mx-auto h-9 w-9" />
-
-        <p className="mt-4 font-display text-xl font-semibold text-[#762D45]">
+        <Lotus className="mx-auto h-10 w-10" />
+        <p className="mt-4 font-display text-2xl font-semibold text-[#762D45] sm:text-3xl">
           स्नेही स्वजन,
         </p>
       </div>
 
-      {/* Groom's family */}
-      <div className="mt-10">
+      {/* 2. Groom's family */}
+      <div className="mt-14">
+        <SideCard tone="teal" label="वर पक्ष">
+          {g.hosts && (
+            <p className="font-display text-xl font-semibold leading-snug text-[#103B40] sm:text-2xl">
+              {g.hosts}
+            </p>
+          )}
 
-        <p className="fam font-display text-xl leading-snug text-[#164E52] sm:text-2xl">
-          {g.hosts}
-        </p>
-
-        <p className="fam mt-3 mb-9 font-semibold text-[#762D45]">
-          अपने सुपुत्र
-        </p>
-
-        <Name
-          prefix="आयुष्मान्"
-          name={invite.groomHi}
-        />
-
-        {g.grand && (
-          <p className="fam mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#514943]">
-            {g.grand}
+          <p className="mt-3 text-base font-semibold text-[#762D45]">
+            अपने सुपुत्र
           </p>
-        )}
+
+          <Name prefix="आयुष्मान्" name={invite.groomHi} color="#164E52" />
+
+          {g.grand && (
+            <p className="mx-auto mt-6 max-w-md border-t border-[#164E52]/20 pt-5 text-sm leading-relaxed text-[#514943] sm:text-base">
+              {g.grand}
+            </p>
+          )}
+        </SideCard>
       </div>
 
-      {/* Union */}
-      <div className="fm-rings my-12 sm:my-14">
+      {/* 3. Union */}
+      <div className="fm-rings my-10 sm:my-12">
         <Rings />
-
-        <p className="fam mt-2 font-display text-2xl font-semibold text-[#762D45]">
+        <p className="fam mt-2 font-display text-3xl font-bold text-[#762D45]">
           संग
         </p>
       </div>
 
-      {/* Bride's family */}
-      <div>
+      {/* 4. Bride's family */}
+      <SideCard tone="rose" label="वधू पक्ष">
+        <p className="text-base font-semibold text-[#762D45]">
+          सुपुत्री
+        </p>
 
-        <Name
-          prefix="आयुष्मती"
-          name={invite.brideHi}
-        />
+        <Name prefix="आयुष्मती" name={invite.brideHi} color="#762D45" />
 
-        {b.parents && (
-          <p className="fam mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#514943]">
-            {b.parents}
-          </p>
+        {(b.parents || b.place) && (
+          <div className="mx-auto mt-6 max-w-md border-t border-[#762D45]/20 pt-5">
+            {b.parents && (
+              <p className="text-sm leading-relaxed text-[#514943] sm:text-base">
+                {b.parents}
+              </p>
+            )}
+
+            {b.place && (
+              <p className="mt-2 text-sm font-semibold text-[#762D45] sm:text-base">
+                {b.place}
+              </p>
+            )}
+          </div>
         )}
+      </SideCard>
 
-        {b.place && (
-          <p className="fam mt-1 text-sm font-semibold text-[#762D45]">
-            {b.place}
-          </p>
-        )}
-      </div>
+      {/* 5. Invitation line - dark box, sabse zyada contrast */}
+      <div className="fam relative mx-auto mt-14 max-w-lg rounded-2xl bg-[#103B40] p-1.5 shadow-[0_10px_28px_rgba(16,59,64,0.28)] sm:mt-16">
+        <div className="rounded-xl border border-dashed border-[#C77983]/70 px-6 py-8 sm:px-9">
+          <Lotus className="mx-auto mb-4 h-7 w-7" />
 
-      {/* Invitation line */}
-      <div className="fam relative mx-auto mt-14 max-w-lg rounded-xl border border-[#762D45]/55 bg-[#FFF9EF]/95 p-1.5 shadow-[0_5px_18px_rgba(22,78,82,0.10)] sm:mt-16">
-        <div className="rounded-lg border border-dashed border-[#164E52]/35 px-6 py-7 sm:px-9">
-
-          <p className="leading-loose text-[#514943]">
+          <p className="text-base leading-loose text-[#FFF9EF] sm:text-lg">
             के{' '}
-            <span className="font-display text-2xl font-semibold text-[#164E52]">
+            <span className="block font-display text-3xl font-bold leading-snug text-[#FFF9EF] sm:text-4xl">
               मंगल परिणयोत्सव
             </span>{' '}
             {invite.message}
           </p>
-
         </div>
       </div>
-
-</section>
+    </section>
   )
 }
