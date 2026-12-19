@@ -262,7 +262,7 @@ export default function App() {
                   }
                 }}
                 aria-label="नीचे स्क्रोल करें"
-                className="scroll-cue pointer-events-auto fixed bottom-5 left-1/2 z-[69] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border-2 border-[#f6d27a] bg-[#103B40] px-5 py-3 text-sm font-bold tracking-wide text-[#FFF9EF] shadow-[0_0_0_3px_rgba(255,249,239,0.85),0_0_20px_rgba(246,210,122,0.7)] transition-all duration-200 hover:scale-105 hover:bg-[#762d45] hover:shadow-[0_0_0_4px_rgba(255,249,239,0.95),0_0_28px_rgba(246,210,122,0.85)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6d27a] sm:text-base"
+                className="scroll-cue pointer-events-auto fixed bottom-5 left-1/2 z-[69] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full border-2 border-[#f6d27a] bg-[#103B40] px-5 py-3 text-sm font-bold tracking-wide text-[#FFF9EF] shadow-[0_0_0_3px_rgba(255,249,239,0.85),0_0_20px_rgba(246,210,122,0.7)] transition-all duration-200 hover:scale-105 hover:bg-[#762d45] hover:shadow-[0_0_0_4px_rgba(255,249,239,0.95),0_0_28px_rgba(246,210,122,0.85)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6d27a] sm:text-base"
                 style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-bounce text-[#f6d27a]" fill="none">

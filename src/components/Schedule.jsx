@@ -449,8 +449,8 @@ export default function Schedule() {
 
           <div className="mx-auto my-3 h-px w-20 bg-gradient-to-r from-transparent via-[#c9962f] to-transparent sm:w-28" />
 
-          <p className="font-display text-base italic text-[#164E52] sm:text-xl">
-            Your presence is our blessing
+          <p className="font-hindi text-base font-semibold text-[#164E52] sm:text-xl">
+            आपकी उपस्थिति ही हमारे लिए आशीर्वाद है
           </p>
         </div>
       </footer>
